@@ -43,22 +43,21 @@
   p{margin:.4rem 0 1rem}
   fieldset{border:2px dashed var(--petrolio);padding:12px 14px 6px;margin:0 0 18px}
   legend{padding:0 8px;color:var(--petrolio);font-weight:bold}
-  .persona{
-    display:flex;align-items:center;gap:12px;
-    padding:10px 6px;border-bottom:1px dotted rgba(35,48,47,.35);
-    cursor:pointer;font-size:1.05rem;
+  .scelta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+  .scelta button{
+    font:inherit;font-weight:bold;padding:12px 8px;cursor:pointer;color:var(--inchiostro);
+    background:var(--carta);border:2px solid var(--inchiostro);
   }
-  .persona:last-child{border-bottom:0}
-  .persona input{
-    appearance:none;-webkit-appearance:none;
-    width:24px;height:24px;border:2px solid var(--inchiostro);background:var(--carta);
-    display:grid;place-content:center;flex:none;cursor:pointer;margin:0;
+  .scelta button[aria-pressed="true"]{background:var(--terracotta);color:var(--carta);box-shadow:3px 3px 0 var(--inchiostro)}
+  button:focus-visible,textarea:focus-visible,input[type=text]:focus-visible{outline:3px solid var(--terracotta2);outline-offset:2px}
+  .riga{display:flex;gap:8px;align-items:flex-start;margin:0 0 10px}
+  .riga input[type=text]{margin:0;flex:1}
+  .togli{
+    flex:none;width:44px;height:44px;font:inherit;font-weight:bold;font-size:1.2rem;cursor:pointer;
+    background:var(--carta);color:var(--terracotta);border:2px solid var(--inchiostro);
   }
-  .persona input::after{content:"";width:12px;height:12px;background:var(--terracotta);transform:scale(0);transition:transform .08s}
-  .persona input:checked::after{transform:scale(1)}
-  .persona input:focus-visible,button:focus-visible,textarea:focus-visible,input[type=text]:focus-visible{outline:3px solid var(--terracotta2);outline-offset:2px}
-  .tag{font-size:.75rem;border:1px solid var(--petrolio);color:var(--petrolio);padding:0 6px;margin-left:auto}
-  .tutti{background:none;border:0;color:var(--petrolio);font:inherit;text-decoration:underline;cursor:pointer;padding:6px 0 10px}
+  .aggiungi{background:none;border:0;color:var(--petrolio);font:inherit;font-weight:bold;text-decoration:underline;cursor:pointer;padding:6px 0 10px}
+  .aiuto{font-size:.85rem;color:rgba(35,48,47,.75);margin:-2px 0 12px}
   label.campo{display:block;font-weight:bold;margin:0 0 4px}
   textarea,input[type=text]{
     width:100%;font:inherit;color:var(--inchiostro);background:var(--carta);
@@ -93,32 +92,32 @@
     <div class="titolo"><span>RSVP.EXE</span><span>03.10.2027</span></div>
     <div class="corpo">
 
-      <section id="caricamento">
-        <p class="prompt cursore">LOAD rsvp</p>
-      </section>
-
-      <section id="errore" hidden>
-        <h1>ERRORE</h1>
-        <div class="msg err" id="erroreTesto"></div>
-        <p>Se il problema continua, scrivici: ti rispondiamo noi.</p>
-      </section>
-
-      <section id="modulo" hidden>
+      <section id="modulo">
         <h1>Dalila &amp; Manuel</h1>
         <p class="sotto">3 ottobre 2027 &mdash; Ariccia</p>
         <p class="prompt">Ciao!</p>
-        <p>Una sola risposta per tutta la famiglia. Spunta chi sarà presente: noi non vediamo l'ora di festeggiare con voi.</p>
-        <div class="msg info" id="giaRisposto" hidden></div>
+        <p>Una sola risposta per tutta la famiglia. Noi non vediamo l'ora di festeggiare con voi.</p>
 
         <form id="form" novalidate autocomplete="off">
-          <fieldset>
+          <label class="campo" for="referente">Chi risponde? (nome e cognome)</label>
+          <input type="text" id="referente" maxlength="80" autocomplete="name" placeholder="Es. Maria Rossi">
+
+          <div class="scelta" role="group" aria-label="Potete esserci?">
+            <button type="button" id="siBtn" aria-pressed="false">CI SAREMO</button>
+            <button type="button" id="noBtn" aria-pressed="false">NON POSSIAMO</button>
+          </div>
+
+          <fieldset id="presenti" hidden>
             <legend>Chi ci sarà?</legend>
+            <p class="aiuto">Scrivete nome e cognome di ognuno. Per i bambini aggiungete l'età.</p>
             <div id="persone"></div>
-            <button type="button" class="tutti" id="tutti">Seleziona tutti</button>
+            <button type="button" class="aggiungi" id="aggiungi">+ Aggiungi una persona</button>
           </fieldset>
 
-          <label class="campo" for="intoll">Intolleranze o allergie</label>
-          <input type="text" id="intoll" maxlength="500" placeholder="Es. glutine (Maria)">
+          <div id="extra" hidden>
+            <label class="campo" for="intoll">Intolleranze o allergie</label>
+            <input type="text" id="intoll" maxlength="500" placeholder="Es. glutine (Maria)">
+          </div>
 
           <label class="campo" for="note">Note per noi</label>
           <textarea id="note" maxlength="1000" placeholder="Qualsiasi cosa vogliate dirci"></textarea>
@@ -128,7 +127,6 @@
           </div>
 
           <div class="msg err" id="erroreForm" hidden></div>
-          <div class="msg info" id="nessuno" hidden>Non hai selezionato nessuno: significa che nessuno di voi potrà esserci. Premi di nuovo per confermare.</div>
           <button class="btn" id="invia" type="submit">CONFERMA</button>
         </form>
       </section>
@@ -136,7 +134,7 @@
       <section id="fatto" class="ok" hidden>
         <h1 id="fattoTitolo">FILE SALVATO</h1>
         <p id="fattoTesto"></p>
-        <p>Se cambiate idea, riaprite lo stesso link e inviate di nuovo: conta l'ultima risposta.</p>
+        <p>Se cambiate idea, riaprite il link e inviate di nuovo con lo stesso nome: conta l'ultima risposta.</p>
         <p class="prompt cursore">SAVE OK</p>
       </section>
 
@@ -149,83 +147,78 @@
 (function () {
   // Indirizzo dello script Apps Script (distribuzione "App web")
   var API = "https://script.google.com/macros/s/AKfycbw4J_psd9N0s7s44YD-R6k8-KRt7tIBsQCzYrzVndUgc9BsjchMYOJVVUodh6mtz0TY/exec";
+  var MAX_PERSONE = 15;
 
   var $ = function (id) { return document.getElementById(id); };
-  var membri = [];
-  var codice = "";
-  var confermaNessuno = false;
+  var partecipa = null; // true / false / null
 
   function mostra(id) {
-    ["caricamento", "errore", "modulo", "fatto"].forEach(function (s) { $(s).hidden = (s !== id); });
+    ["modulo", "fatto"].forEach(function (s) { $(s).hidden = (s !== id); });
   }
-  function errore(testo) { $("erroreTesto").textContent = testo; mostra("errore"); }
-
-  var params = new URLSearchParams(location.search);
-  codice = (params.get("c") || params.get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-  if (!codice) {
-    errore("Link non valido. Usa il QR code che trovi nella partecipazione.");
-    return;
+  function errore(testo) {
+    var e = $("erroreForm");
+    e.textContent = testo;
+    e.hidden = !testo;
   }
 
-  fetch(API + "?code=" + encodeURIComponent(codice))
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      if (!d.ok) {
-        errore(d.error === "codice_non_valido"
-          ? "Codice non riconosciuto. Controlla di aver usato il QR della tua partecipazione."
-          : "Qualcosa non ha funzionato. Riprova tra poco.");
-        return;
-      }
-      membri = d.membri;
-      var box = $("persone");
-      membri.forEach(function (m) {
-        var l = document.createElement("label");
-        l.className = "persona";
-        var c = document.createElement("input");
-        c.type = "checkbox"; c.value = m.id;
-        c.addEventListener("change", resetNessuno);
-        var t = document.createElement("span");
-        t.textContent = (m.nome + " " + m.cognome).trim();
-        l.appendChild(c); l.appendChild(t);
-        box.appendChild(l);
-      });
-      if (d.ultimaRisposta) {
-        var g = $("giaRisposto");
-        g.textContent = "Avete già risposto il " + d.ultimaRisposta + ". Se inviate di nuovo, conta l'ultima risposta.";
-        g.hidden = false;
-      }
-      if (membri.length === 1) $("tutti").hidden = true;
-      mostra("modulo");
-    })
-    .catch(function () { errore("Impossibile contattare il server. Controlla la connessione e riprova."); });
+  /* ---- campi persona dinamici ---- */
+  function righe() { return $("persone").querySelectorAll(".riga"); }
 
-  function resetNessuno() {
-    confermaNessuno = false;
-    $("nessuno").hidden = true;
-    $("invia").classList.remove("avviso");
-    $("invia").textContent = "CONFERMA";
+  function aggiornaTogli() {
+    var rs = righe();
+    Array.prototype.forEach.call(rs, function (r) { r.querySelector(".togli").hidden = rs.length === 1; });
+    $("aggiungi").hidden = rs.length >= MAX_PERSONE;
   }
 
-  $("tutti").addEventListener("click", function () {
-    var boxes = $("persone").querySelectorAll("input");
-    var tuttiSel = Array.prototype.every.call(boxes, function (b) { return b.checked; });
-    Array.prototype.forEach.call(boxes, function (b) { b.checked = !tuttiSel; });
-    $("tutti").textContent = tuttiSel ? "Seleziona tutti" : "Deseleziona tutti";
-    resetNessuno();
-  });
+  function aggiungiRiga(valore) {
+    var r = document.createElement("div");
+    r.className = "riga";
+    var i = document.createElement("input");
+    i.type = "text"; i.maxLength = 80; i.autocomplete = "off";
+    i.placeholder = "Nome e cognome";
+    i.setAttribute("aria-label", "Nome e cognome della persona");
+    i.value = valore || "";
+    var t = document.createElement("button");
+    t.type = "button"; t.className = "togli"; t.textContent = "×";
+    t.setAttribute("aria-label", "Rimuovi questa persona");
+    t.addEventListener("click", function () { r.remove(); aggiornaTogli(); });
+    r.appendChild(i); r.appendChild(t);
+    $("persone").appendChild(r);
+    aggiornaTogli();
+    return i;
+  }
 
+  $("form").addEventListener("input", function () { errore(""); });
+  $("aggiungi").addEventListener("click", function () { aggiungiRiga("").focus(); });
+  aggiungiRiga("");
+
+  /* ---- scelta sì / no ---- */
+  function scegli(si) {
+    partecipa = si;
+    $("siBtn").setAttribute("aria-pressed", si ? "true" : "false");
+    $("noBtn").setAttribute("aria-pressed", si ? "false" : "true");
+    $("presenti").hidden = !si;
+    $("extra").hidden = !si;
+    errore("");
+  }
+  $("siBtn").addEventListener("click", function () { scegli(true); });
+  $("noBtn").addEventListener("click", function () { scegli(false); });
+
+  /* ---- invio ---- */
   $("form").addEventListener("submit", function (ev) {
     ev.preventDefault();
-    $("erroreForm").hidden = true;
-    var presenti = Array.prototype.filter.call($("persone").querySelectorAll("input"), function (b) { return b.checked; })
-      .map(function (b) { return Number(b.value); });
+    errore("");
 
-    if (presenti.length === 0 && !confermaNessuno) {
-      confermaNessuno = true;
-      $("nessuno").hidden = false;
-      $("invia").classList.add("avviso");
-      $("invia").textContent = "CONFERMO: NESSUNO DI NOI CI SARÀ";
-      return;
+    var referente = $("referente").value.replace(/\s+/g, " ").trim();
+    if (!referente) { errore("Scrivi il tuo nome e cognome."); $("referente").focus(); return; }
+    if (partecipa === null) { errore("Scegli se ci sarete o no."); return; }
+
+    var persone = [];
+    if (partecipa) {
+      persone = Array.prototype.map.call(righe(), function (r) {
+        return r.querySelector("input").value.replace(/\s+/g, " ").trim();
+      }).filter(function (p) { return p; });
+      if (!persone.length) { errore("Scrivi almeno il nome di chi ci sarà."); return; }
     }
 
     var btn = $("invia");
@@ -236,9 +229,10 @@
       // text/plain evita la richiesta preliminare CORS, che Apps Script non gestisce
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({
-        code: codice,
-        presenti: presenti,
-        intolleranze: $("intoll").value,
+        referente: referente,
+        partecipa: partecipa ? "si" : "no",
+        persone: persone,
+        intolleranze: partecipa ? $("intoll").value : "",
         note: $("note").value,
         sito: $("sito").value
       })
@@ -246,23 +240,23 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d.ok) throw new Error(d.error || "errore");
-        if (presenti.length === 0) {
+        if (!partecipa) {
           $("fattoTitolo").textContent = "GRAZIE DI AVERCELO FATTO SAPERE";
           $("fattoTesto").textContent = "Ci dispiace non avervi con noi, ma vi pensiamo comunque.";
         } else {
           $("fattoTitolo").textContent = "FILE SALVATO";
-          $("fattoTesto").textContent = "Risposta registrata: sarete in " + presenti.length + (presenti.length === 1 ? " persona" : " persone") + ". Grazie, ci vediamo il 3 ottobre!";
+          $("fattoTesto").textContent = "Risposta registrata: sarete in " + persone.length + (persone.length === 1 ? " persona" : " persone") + ". Grazie, ci vediamo il 3 ottobre!";
         }
         mostra("fatto");
+        window.scrollTo(0, 0);
       })
       .catch(function () {
-        btn.disabled = false;
-        resetNessuno();
-        var e = $("erroreForm");
-        e.textContent = "Invio non riuscito. Riprova tra qualche istante.";
-        e.hidden = false;
+        btn.disabled = false; btn.textContent = "CONFERMA";
+        errore("Invio non riuscito. Riprova tra qualche istante.");
       });
   });
+
+  mostra("modulo");
 })();
 </script>
 </body>
