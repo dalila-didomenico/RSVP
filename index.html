@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RSVP · Dalila &amp; Manuel · 03.10.2027</title>
+<style>
+  :root{
+    --carta:#F1E9D6; --carta2:#E8DEC5; --inchiostro:#23302F;
+    --petrolio:#2B7C7F; --terracotta:#AE3B08; --terracotta2:#C8541A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--carta);
+    background-image:
+      radial-gradient(rgba(35,48,47,.05) 1px, transparent 1px),
+      radial-gradient(rgba(174,59,8,.04) 1px, transparent 1px);
+    background-size:5px 5px, 11px 11px;
+    background-position:0 0, 2px 3px;
+    color:var(--inchiostro);
+    font-family:"Courier New", Courier, ui-monospace, monospace;
+    line-height:1.5;
+    min-height:100vh;
+    padding:20px 14px 48px;
+  }
+  main{max-width:620px;margin:0 auto}
+  .finestra{
+    border:2px solid var(--inchiostro);
+    background:var(--carta2);
+    box-shadow:5px 5px 0 var(--petrolio);
+  }
+  .titolo{
+    background:var(--petrolio); color:var(--carta);
+    padding:6px 12px; font-weight:bold; letter-spacing:.06em; font-size:.9rem;
+    display:flex; justify-content:space-between; gap:8px;
+  }
+  .corpo{padding:20px 18px 24px}
+  h1{font-size:1.35rem;margin:0 0 4px;color:var(--terracotta);letter-spacing:.04em}
+  .sotto{margin:0 0 18px;color:var(--petrolio);font-weight:bold}
+  .prompt::before{content:"$ ";color:var(--terracotta)}
+  p{margin:.4rem 0 1rem}
+  fieldset{border:2px dashed var(--petrolio);padding:12px 14px 6px;margin:0 0 18px}
+  legend{padding:0 8px;color:var(--petrolio);font-weight:bold}
+  .persona{
+    display:flex;align-items:center;gap:12px;
+    padding:10px 6px;border-bottom:1px dotted rgba(35,48,47,.35);
+    cursor:pointer;font-size:1.05rem;
+  }
+  .persona:last-child{border-bottom:0}
+  .persona input{
+    appearance:none;-webkit-appearance:none;
+    width:24px;height:24px;border:2px solid var(--inchiostro);background:var(--carta);
+    display:grid;place-content:center;flex:none;cursor:pointer;margin:0;
+  }
+  .persona input::after{content:"";width:12px;height:12px;background:var(--terracotta);transform:scale(0);transition:transform .08s}
+  .persona input:checked::after{transform:scale(1)}
+  .persona input:focus-visible,button:focus-visible,textarea:focus-visible,input[type=text]:focus-visible{outline:3px solid var(--terracotta2);outline-offset:2px}
+  .tag{font-size:.75rem;border:1px solid var(--petrolio);color:var(--petrolio);padding:0 6px;margin-left:auto}
+  .tutti{background:none;border:0;color:var(--petrolio);font:inherit;text-decoration:underline;cursor:pointer;padding:6px 0 10px}
+  label.campo{display:block;font-weight:bold;margin:0 0 4px}
+  textarea,input[type=text]{
+    width:100%;font:inherit;color:var(--inchiostro);background:var(--carta);
+    border:2px solid var(--inchiostro);padding:8px 10px;margin:0 0 16px;border-radius:0;
+  }
+  textarea{min-height:84px;resize:vertical}
+  .btn{
+    width:100%;font:inherit;font-weight:bold;font-size:1.05rem;letter-spacing:.06em;
+    background:var(--terracotta);color:var(--carta);
+    border:2px solid var(--inchiostro);padding:13px 16px;cursor:pointer;
+    box-shadow:4px 4px 0 var(--inchiostro);
+  }
+  .btn:hover{background:var(--terracotta2)}
+  .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--inchiostro)}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  .btn.avviso{background:var(--inchiostro)}
+  .msg{border:2px solid var(--inchiostro);padding:10px 12px;margin:0 0 16px;background:var(--carta)}
+  .msg.err{border-color:var(--terracotta);color:var(--terracotta);font-weight:bold}
+  .msg.info{border-color:var(--petrolio);color:var(--petrolio)}
+  .nascosto{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  [hidden]{display:none!important}
+  .ok h1{color:var(--petrolio)}
+  .cursore::after{content:"\2588";animation:blink 1s steps(2,start) infinite;color:var(--terracotta)}
+  @keyframes blink{to{visibility:hidden}}
+  @media (prefers-reduced-motion:reduce){.cursore::after{animation:none}}
+  footer{margin-top:18px;text-align:center;font-size:.8rem;color:rgba(35,48,47,.7)}
+</style>
+</head>
+<body>
+<main>
+  <div class="finestra">
+    <div class="titolo"><span>RSVP.EXE</span><span>03.10.2027</span></div>
+    <div class="corpo">
+
+      <section id="caricamento">
+        <p class="prompt cursore">LOAD rsvp</p>
+      </section>
+
+      <section id="errore" hidden>
+        <h1>ERRORE</h1>
+        <div class="msg err" id="erroreTesto"></div>
+        <p>Se il problema continua, scrivici: ti rispondiamo noi.</p>
+      </section>
+
+      <section id="modulo" hidden>
+        <h1>Dalila &amp; Manuel</h1>
+        <p class="sotto">3 ottobre 2027 &mdash; Ariccia</p>
+        <p class="prompt">Ciao!</p>
+        <p>Una sola risposta per tutta la famiglia. Spunta chi sarà presente: noi non vediamo l'ora di festeggiare con voi.</p>
+        <div class="msg info" id="giaRisposto" hidden></div>
+
+        <form id="form" novalidate autocomplete="off">
+          <fieldset>
+            <legend>Chi ci sarà?</legend>
+            <div id="persone"></div>
+            <button type="button" class="tutti" id="tutti">Seleziona tutti</button>
+          </fieldset>
+
+          <label class="campo" for="intoll">Intolleranze o allergie</label>
+          <input type="text" id="intoll" maxlength="500" placeholder="Es. glutine (Maria)">
+
+          <label class="campo" for="note">Note per noi</label>
+          <textarea id="note" maxlength="1000" placeholder="Qualsiasi cosa vogliate dirci"></textarea>
+
+          <div class="nascosto" aria-hidden="true">
+            <label>Non compilare <input type="text" id="sito" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <div class="msg err" id="erroreForm" hidden></div>
+          <div class="msg info" id="nessuno" hidden>Non hai selezionato nessuno: significa che nessuno di voi potrà esserci. Premi di nuovo per confermare.</div>
+          <button class="btn" id="invia" type="submit">CONFERMA</button>
+        </form>
+      </section>
+
+      <section id="fatto" class="ok" hidden>
+        <h1 id="fattoTitolo">FILE SALVATO</h1>
+        <p id="fattoTesto"></p>
+        <p>Se cambiate idea, riaprite lo stesso link e inviate di nuovo: conta l'ultima risposta.</p>
+        <p class="prompt cursore">SAVE OK</p>
+      </section>
+
+    </div>
+  </div>
+  <footer>Dalila &amp; Manuel &middot; 03.10.2027</footer>
+</main>
+
+<script>
+(function () {
+  // Indirizzo dello script Apps Script (distribuzione "App web")
+  var API = "https://script.google.com/macros/s/AKfycbw4J_psd9N0s7s44YD-R6k8-KRt7tIBsQCzYrzVndUgc9BsjchMYOJVVUodh6mtz0TY/exec";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var membri = [];
+  var codice = "";
+  var confermaNessuno = false;
+
+  function mostra(id) {
+    ["caricamento", "errore", "modulo", "fatto"].forEach(function (s) { $(s).hidden = (s !== id); });
+  }
+  function errore(testo) { $("erroreTesto").textContent = testo; mostra("errore"); }
+
+  var params = new URLSearchParams(location.search);
+  codice = (params.get("c") || params.get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!codice) {
+    errore("Link non valido. Usa il QR code che trovi nella partecipazione.");
+    return;
+  }
+
+  fetch(API + "?code=" + encodeURIComponent(codice))
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (!d.ok) {
+        errore(d.error === "codice_non_valido"
+          ? "Codice non riconosciuto. Controlla di aver usato il QR della tua partecipazione."
+          : "Qualcosa non ha funzionato. Riprova tra poco.");
+        return;
+      }
+      membri = d.membri;
+      var box = $("persone");
+      membri.forEach(function (m) {
+        var l = document.createElement("label");
+        l.className = "persona";
+        var c = document.createElement("input");
+        c.type = "checkbox"; c.value = m.id;
+        c.addEventListener("change", resetNessuno);
+        var t = document.createElement("span");
+        t.textContent = (m.nome + " " + m.cognome).trim();
+        l.appendChild(c); l.appendChild(t);
+        box.appendChild(l);
+      });
+      if (d.ultimaRisposta) {
+        var g = $("giaRisposto");
+        g.textContent = "Avete già risposto il " + d.ultimaRisposta + ". Se inviate di nuovo, conta l'ultima risposta.";
+        g.hidden = false;
+      }
+      if (membri.length === 1) $("tutti").hidden = true;
+      mostra("modulo");
+    })
+    .catch(function () { errore("Impossibile contattare il server. Controlla la connessione e riprova."); });
+
+  function resetNessuno() {
+    confermaNessuno = false;
+    $("nessuno").hidden = true;
+    $("invia").classList.remove("avviso");
+    $("invia").textContent = "CONFERMA";
+  }
+
+  $("tutti").addEventListener("click", function () {
+    var boxes = $("persone").querySelectorAll("input");
+    var tuttiSel = Array.prototype.every.call(boxes, function (b) { return b.checked; });
+    Array.prototype.forEach.call(boxes, function (b) { b.checked = !tuttiSel; });
+    $("tutti").textContent = tuttiSel ? "Seleziona tutti" : "Deseleziona tutti";
+    resetNessuno();
+  });
+
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    $("erroreForm").hidden = true;
+    var presenti = Array.prototype.filter.call($("persone").querySelectorAll("input"), function (b) { return b.checked; })
+      .map(function (b) { return Number(b.value); });
+
+    if (presenti.length === 0 && !confermaNessuno) {
+      confermaNessuno = true;
+      $("nessuno").hidden = false;
+      $("invia").classList.add("avviso");
+      $("invia").textContent = "CONFERMO: NESSUNO DI NOI CI SARÀ";
+      return;
+    }
+
+    var btn = $("invia");
+    btn.disabled = true; btn.textContent = "INVIO IN CORSO…";
+
+    fetch(API, {
+      method: "POST",
+      // text/plain evita la richiesta preliminare CORS, che Apps Script non gestisce
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        code: codice,
+        presenti: presenti,
+        intolleranze: $("intoll").value,
+        note: $("note").value,
+        sito: $("sito").value
+      })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.ok) throw new Error(d.error || "errore");
+        if (presenti.length === 0) {
+          $("fattoTitolo").textContent = "GRAZIE DI AVERCELO FATTO SAPERE";
+          $("fattoTesto").textContent = "Ci dispiace non avervi con noi, ma vi pensiamo comunque.";
+        } else {
+          $("fattoTitolo").textContent = "FILE SALVATO";
+          $("fattoTesto").textContent = "Risposta registrata: sarete in " + presenti.length + (presenti.length === 1 ? " persona" : " persone") + ". Grazie, ci vediamo il 3 ottobre!";
+        }
+        mostra("fatto");
+      })
+      .catch(function () {
+        btn.disabled = false;
+        resetNessuno();
+        var e = $("erroreForm");
+        e.textContent = "Invio non riuscito. Riprova tra qualche istante.";
+        e.hidden = false;
+      });
+  });
+})();
+</script>
+</body>
+</html>
