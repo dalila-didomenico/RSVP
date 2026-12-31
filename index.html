@@ -49,7 +49,7 @@
     background:var(--carta);border:2px solid var(--inchiostro);
   }
   .scelta button[aria-pressed="true"]{background:var(--terracotta);color:var(--carta);box-shadow:3px 3px 0 var(--inchiostro)}
-  button:focus-visible,textarea:focus-visible,input[type=text]:focus-visible{outline:3px solid var(--terracotta2);outline-offset:2px}
+  button:focus-visible,textarea:focus-visible,input[type=text]:focus-visible,input[type=tel]:focus-visible,input[type=email]:focus-visible{outline:3px solid var(--terracotta2);outline-offset:2px}
   .riga{display:flex;gap:8px;align-items:flex-start;margin:0 0 10px}
   .riga input[type=text]{margin:0;flex:1}
   .togli{
@@ -59,7 +59,7 @@
   .aggiungi{background:none;border:0;color:var(--petrolio);font:inherit;font-weight:bold;text-decoration:underline;cursor:pointer;padding:6px 0 10px}
   .aiuto{font-size:.85rem;color:rgba(35,48,47,.75);margin:-2px 0 12px}
   label.campo{display:block;font-weight:bold;margin:0 0 4px}
-  textarea,input[type=text]{
+  textarea,input[type=text],input[type=tel],input[type=email]{
     width:100%;font:inherit;color:var(--inchiostro);background:var(--carta);
     border:2px solid var(--inchiostro);padding:8px 10px;margin:0 0 16px;border-radius:0;
   }
@@ -99,8 +99,14 @@
         <p>Una sola risposta per tutta la famiglia. Noi non vediamo l'ora di festeggiare con voi.</p>
 
         <form id="form" novalidate autocomplete="off">
-          <label class="campo" for="referente">Chi risponde? (nome e cognome)</label>
+          <label class="campo" for="referente">Capofamiglia (nome e cognome) *</label>
           <input type="text" id="referente" maxlength="80" autocomplete="name" placeholder="Es. Maria Rossi">
+
+          <label class="campo" for="telefono">Numero di telefono *</label>
+          <input type="tel" id="telefono" maxlength="30" autocomplete="tel" inputmode="tel" placeholder="Es. 333 1234567">
+
+          <label class="campo" for="email">Email (facoltativa)</label>
+          <input type="email" id="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="Es. maria@esempio.it">
 
           <div class="scelta" role="group" aria-label="Potete esserci?">
             <button type="button" id="siBtn" aria-pressed="false">CI SAREMO</button>
@@ -134,7 +140,7 @@
       <section id="fatto" class="ok" hidden>
         <h1 id="fattoTitolo">FILE SALVATO</h1>
         <p id="fattoTesto"></p>
-        <p>Se cambiate idea, riaprite il link e inviate di nuovo con lo stesso nome: conta l'ultima risposta.</p>
+        <p>Se cambiate idea, riaprite il link e inviate di nuovo con lo stesso capofamiglia: conta l'ultima risposta.</p>
         <p class="prompt cursore">SAVE OK</p>
       </section>
 
@@ -210,7 +216,15 @@
     errore("");
 
     var referente = $("referente").value.replace(/\s+/g, " ").trim();
-    if (!referente) { errore("Scrivi il tuo nome e cognome."); $("referente").focus(); return; }
+    if (!referente) { errore("Scrivi nome e cognome del capofamiglia."); $("referente").focus(); return; }
+    var telefono = $("telefono").value.replace(/\s+/g, " ").trim();
+    if (!/^[+0-9 ().\/-]{6,30}$/.test(telefono) || telefono.replace(/\D/g, "").length < 6) {
+      errore("Scrivi un numero di telefono valido."); $("telefono").focus(); return;
+    }
+    var email = $("email").value.trim();
+    if (email && !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email)) {
+      errore("L'email non sembra corretta: controllala o lascia il campo vuoto."); $("email").focus(); return;
+    }
     if (partecipa === null) { errore("Scegli se ci sarete o no."); return; }
 
     var persone = [];
@@ -230,6 +244,8 @@
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({
         referente: referente,
+        telefono: telefono,
+        email: email,
         partecipa: partecipa ? "si" : "no",
         persone: persone,
         intolleranze: partecipa ? $("intoll").value : "",
