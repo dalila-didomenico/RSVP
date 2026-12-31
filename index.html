@@ -99,7 +99,7 @@
         <p>Una sola risposta per tutta la famiglia. Noi non vediamo l'ora di festeggiare con voi.</p>
 
         <form id="form" novalidate autocomplete="off">
-          <label class="campo" for="referente">Capofamiglia (nome e cognome) *</label>
+          <label class="campo" for="referente">Il tuo nome e cognome *</label>
           <input type="text" id="referente" maxlength="80" autocomplete="name" placeholder="Es. Maria Rossi">
 
           <label class="campo" for="telefono">Numero di telefono *</label>
@@ -140,7 +140,6 @@
       <section id="fatto" class="ok" hidden>
         <h1 id="fattoTitolo">FILE SALVATO</h1>
         <p id="fattoTesto"></p>
-        <p>Se cambiate idea, riaprite il link e inviate di nuovo con lo stesso capofamiglia: conta l'ultima risposta.</p>
         <p class="prompt cursore">SAVE OK</p>
       </section>
 
@@ -216,7 +215,7 @@
     errore("");
 
     var referente = $("referente").value.replace(/\s+/g, " ").trim();
-    if (!referente) { errore("Scrivi nome e cognome del capofamiglia."); $("referente").focus(); return; }
+    if (!referente) { errore("Scrivi il tuo nome e cognome."); $("referente").focus(); return; }
     var telefono = $("telefono").value.replace(/\s+/g, " ").trim();
     if (!/^[+0-9 ().\/-]{6,30}$/.test(telefono) || telefono.replace(/\D/g, "").length < 6) {
       errore("Scrivi un numero di telefono valido."); $("telefono").focus(); return;
